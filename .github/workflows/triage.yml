@@ -1,0 +1,30 @@
+name: Inbox Triage & SLA Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_path:
+        description: "Path to inbox JSON batch"
+        required: false
+        default: "samples/inbox_batch.json"
+
+permissions:
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run inbox triage
+        env:
+          BATCH_PATH: ${{ inputs.batch_path || 'samples/inbox_batch.json' }}
+        run: |
+          PYTHONPATH=src python -m inbox_triage.cli --input "$BATCH_PATH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inbox-triage-report
+          path: output/triage_report.json
