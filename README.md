@@ -2,6 +2,8 @@
 
 Automated inbox triage agent that classifies incoming support/sales/billing emails, detects SLA breaches, flags prompt-injection attempts, and drafts human-in-the-loop (HITL) replies.
 
+**Status:** working prototype on sample inbox data — drafts replies for human review, sends nothing.
+
 ## Problem
 Support and ops inboxes mix urgent billing/outage tickets with routine questions, leading to missed SLAs and slow first responses.
 
